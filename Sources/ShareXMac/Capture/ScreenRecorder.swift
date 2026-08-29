@@ -178,6 +178,30 @@ final class ScreenRecorder: NSObject, SCStreamOutput, SCStreamDelegate {
     }
 
     func stream(_ stream: SCStream, didStopWithError error: Error) {
-        isRecording = false
+        Task { @MainActor in
+            guard self.completion != nil else { return }
+            self.isRecording = false
+            self.stream = nil
+            self.videoInput?.markAsFinished()
+            await self.assetWriter?.finishWriting()
+
+            let failed = self.assetWriter?.status == .failed
+            let url = self.outputURL
+            self.assetWriter = nil
+            self.videoInput = nil
+            self.outputURL = nil
+            self.sessionStarted = false
+            self.currentWindowID = nil
+
+            let callback = self.completion
+            self.completion = nil
+            if let url, !failed,
+               let size = try? FileManager.default.attributesOfItem(atPath: url.path)[.size] as? Int,
+               size > 0 {
+                callback?(url)
+            } else {
+                callback?(nil)
+            }
+        }
     }
 }

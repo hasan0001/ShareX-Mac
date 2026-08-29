@@ -54,7 +54,7 @@ final class AzureStorageUploader: ImageUploader {
         // Content-Length, Content-MD5, Content-Type, Date, If-Modified-Since, If-Match,
         // If-None-Match, If-Unmodified-Since, Range, then canonical headers + resource.
         // image/png goes in the Content-Type slot (index 5).
-        let stringToSign = "PUT\n\n\n\n\nimage/png\n\n\n\n\n\n\n\(canonHeaders)\n\(canonResource)"
+        let stringToSign = "PUT\n\n\n\(data.count)\n\nimage/png\n\n\n\n\n\n\n\(canonHeaders)\n\(canonResource)"
         let hmac = HMAC<SHA256>.authenticationCode(for: Data(stringToSign.utf8), using: SymmetricKey(data: keyData))
         let sig = Data(hmac).base64EncodedString()
         return "SharedKey \(accountName):\(sig)"

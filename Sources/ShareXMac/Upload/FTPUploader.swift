@@ -41,15 +41,22 @@ final class FTPUploader: ImageUploader {
 
     private func runCurlUpload(localFile: URL, ftpURL: String) async throws {
         try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Void, Error>) in
+            guard !username.contains(where: { $0.isNewline }),
+                  !password.contains(where: { $0.isNewline }) else {
+                cont.resume(throwing: UploaderError.apiError("FTP credentials cannot contain newlines."))
+                return
+            }
             let proc = Process()
             proc.executableURL = URL(fileURLWithPath: "/usr/bin/curl")
             proc.arguments = [
+                "--config", "-",
                 "--silent", "--show-error", "--fail",
                 "--ftp-create-dirs",
-                "--user", "\(username):\(password)",
                 "--upload-file", localFile.path,
                 ftpURL,
             ]
+            let inputPipe = Pipe()
+            proc.standardInput = inputPipe
             let errPipe = Pipe()
             proc.standardError = errPipe
             proc.terminationHandler = { p in
@@ -61,7 +68,16 @@ final class FTPUploader: ImageUploader {
                     cont.resume(throwing: UploaderError.apiError(msg.trimmingCharacters(in: .whitespacesAndNewlines)))
                 }
             }
-            do { try proc.run() } catch { cont.resume(throwing: error) }
+            do {
+                try proc.run()
+                let escaped = "\(username):\(password)"
+                    .replacingOccurrences(of: "\\", with: "\\\\")
+                    .replacingOccurrences(of: "\"", with: "\\\"")
+                inputPipe.fileHandleForWriting.write(Data("user = \"\(escaped)\"\n".utf8))
+                try? inputPipe.fileHandleForWriting.close()
+            } catch {
+                cont.resume(throwing: error)
+            }
         }
     }
 }

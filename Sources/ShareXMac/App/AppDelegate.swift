@@ -6,6 +6,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var statusItem: NSStatusItem!
     private var mainWindowController: NSWindowController?
     private var settingsWindowController: NSWindowController?
+    private let hotkeyManager = HotkeyManager()
 
     private var coordinator: CaptureCoordinator { .shared }
 
@@ -14,6 +15,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.regular)          // Dock icon + app switcher
         NotificationManager.requestAuthorization()
+        hotkeyManager.setUp(coordinator: coordinator)
+        hotkeyManager.registerHotkeys()
 
         setupStatusItem()
         showMainWindow()
@@ -27,6 +30,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         false   // keep running in the menu bar
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        hotkeyManager.unregisterAll()
     }
 
     // MARK: - Menu bar status item

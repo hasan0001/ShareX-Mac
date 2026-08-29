@@ -324,10 +324,8 @@ final class CaptureCoordinator: ObservableObject {
     @MainActor
     func openEditor(for image: NSImage) {
         ImageEditorWindowController.open(image: image) { [weak self] edited in
-            guard let self else { return }
-            // Process the edited image if the user saved; otherwise fall back to the
-            // original so a capture is never silently discarded.
-            Task { @MainActor in self.processCapture(edited ?? image) }
+            guard let self, let edited else { return }
+            Task { @MainActor in self.processCapture(edited) }
         }
     }
 }
