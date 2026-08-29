@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Screen Recording permission for ScreenCaptureKit -->
+    <key>com.apple.security.screen-recording</key>
+    <true/>
+    <!-- Accessibility API access (needed for CGEventTap global hotkeys) -->
+    <key>com.apple.security.automation.apple-events</key>
+    <true/>
+    <!-- Outbound network for uploaders -->
+    <key>com.apple.security.network.client</key>
+    <true/>
+    <!-- Read/write user-selected files -->
+    <key>com.apple.security.files.user-selected.read-write</key>
+    <true/>
+    <!-- Read Downloads folder -->
+    <key>com.apple.security.files.downloads.read-write</key>
+    <true/>
+</dict>
+</plist>
