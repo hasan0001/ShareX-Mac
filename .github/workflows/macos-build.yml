@@ -35,6 +35,21 @@ jobs:
       - name: Verify code signature
         run: codesign --verify --deep --strict --verbose=2 .build/ShareX.app
 
+      - name: Smoke-test application launch
+        shell: bash
+        run: |
+          LOG="$RUNNER_TEMP/sharex-mac-smoke.log"
+          .build/ShareX.app/Contents/MacOS/ShareXMac >"$LOG" 2>&1 &
+          PID=$!
+          sleep 5
+          if ! kill -0 "$PID" 2>/dev/null; then
+            echo "Application exited during startup"
+            sed -n '1,200p' "$LOG"
+            exit 1
+          fi
+          kill "$PID"
+          wait "$PID" || true
+
       - name: Check executable architecture
         run: file .build/ShareX.app/Contents/MacOS/ShareXMac
 
