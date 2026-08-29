@@ -7,6 +7,7 @@ __MACOSX/
 .build/
 .swiftpm/
 Package.resolved
+graphify-out/
 
 *.xcuserstate
 xcuserdata/
