@@ -1,10 +1,13 @@
-# LumaGrab
+# ShareX for macOS — Community Prototype
 
-LumaGrab is an independent native macOS screenshot, screen recording, annotation, and upload utility built with Swift, SwiftUI, AppKit, ScreenCaptureKit, and Vision.
+An unofficial, native macOS reimplementation of core [ShareX](https://github.com/ShareX/ShareX) workflows using Swift, SwiftUI, AppKit, ScreenCaptureKit, and Vision.
+
+> [!IMPORTANT]
+> This is an independent community prototype. It is not an official ShareX release and is not endorsed or supported by the ShareX maintainers.
 
 ## Status
 
-The project targets macOS 14 or newer and currently includes:
+The project builds as a native macOS application targeting macOS 14 or newer. It currently includes:
 
 - Full-screen, active-window, and region screenshots
 - Screen recording using ScreenCaptureKit
@@ -14,18 +17,16 @@ The project targets macOS 14 or newer and currently includes:
 - OCR, QR code, color picker, and hash-checking tools
 - Upload destinations including Imgur, Dropbox, S3-compatible storage, FTP, GitHub Gist, Pastebin, Hastebin, Discord webhooks, Azure Blob Storage, custom HTTP endpoints, local files, and clipboard-only output
 
-LumaGrab is an early prototype. Bug reports and macOS testing are welcome.
+This is a prototype rather than a feature-complete replacement for the Windows application. Bug reports and macOS testing are welcome.
 
-## AI transparency and lineage
+## AI transparency
 
-Development used substantial AI assistance. The maintainer reviewed and tested the resulting source and application.
-
-LumaGrab was built from scratch in Swift. A source and history audit found no copied ShareX or XerahS source code. The previously reused ShareX name, icon, and default Imgur client ID were removed. LumaGrab remains GPLv3 by the maintainer's choice, not because it claims to be an official derivative.
+This port was vibe-coded with AI assistance. AI helped accelerate implementation and iteration; the resulting source and macOS application were reviewed and tested by the project owner. The repository intentionally does not include editor-specific AI configuration, prompts, transcripts, or attribution artifacts.
 
 ## Requirements
 
 - macOS 14+
-- Xcode or a Swift 5.9+ toolchain
+- Xcode/Swift toolchain with Swift 5.9+
 - Screen Recording and Accessibility permissions for capture and global hotkeys
 
 ## Build
@@ -38,7 +39,7 @@ Create an ad-hoc-signed application bundle:
 
 ```bash
 make release
-open .build/LumaGrab.app
+open .build/ShareX.app
 ```
 
 Install locally:
@@ -51,15 +52,15 @@ The first launch may request Screen Recording, Accessibility, and notification p
 
 ## Verification
 
-GitHub Actions builds the Swift package on macOS, creates the application bundle, validates its property list and code signature, starts the executable for a smoke test, and uploads the packaged artifact.
+GitHub Actions builds the Swift package on macOS, creates the `.app` bundle, validates its property list, and verifies its ad-hoc code signature. See the latest workflow run for current build status.
 
 ## Security note
 
-Uploader credentials are user-supplied settings. Do not commit tokens or credentials. This prototype currently uses macOS user defaults for configuration and should not be treated as a hardened secrets vault. Imgur uploads require the user to provide their own client ID.
+Uploader credentials are user-supplied settings. Do not commit tokens or credentials. This prototype currently uses macOS user defaults for configuration and should not be treated as a hardened secrets vault.
 
-## Relationship to ShareX and XerahS
+## Relationship to ShareX
 
-[ShareX](https://github.com/ShareX/ShareX) and [XerahS](https://github.com/ShareX/XerahS) are official ShareX Team products. LumaGrab is independent, is not a fork, and is not endorsed or supported by the ShareX Team. The topics on this repository are references for discoverability, not claims of affiliation.
+ShareX is a Windows application maintained at [ShareX/ShareX](https://github.com/ShareX/ShareX). This project is a native Swift experiment intended to demonstrate that a useful subset of the ShareX workflow can run on macOS. The name and icons are used only to describe and demonstrate compatibility goals; ownership remains with their respective rights holders.
 
 ## License
 

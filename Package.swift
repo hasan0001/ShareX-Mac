@@ -2,13 +2,13 @@
 import PackageDescription
 
 let package = Package(
-    name: "LumaGrab",
+    name: "ShareXMac",
     platforms: [.macOS(.v14)],
     dependencies: [],
     targets: [
         .executableTarget(
-            name: "LumaGrab",
-            path: "Sources/LumaGrab",
+            name: "ShareXMac",
+            path: "Sources/ShareXMac",
             resources: [
                 .process("Resources/MenuBarIcon.png"),
                 .process("Resources/AppIcon.icns")
