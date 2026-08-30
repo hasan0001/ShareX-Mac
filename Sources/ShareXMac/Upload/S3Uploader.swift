@@ -131,7 +131,7 @@ final class S3Uploader: ImageUploader {
             throw UploaderError.apiError("S3 \(code): \(msg)")
         }
 
-        // Public URL — use the custom domain (CDN) if set, otherwise the bucket host.
+        // Public URL - use the custom domain (CDN) if set, otherwise the bucket host.
         let publicURLString: String
         if !customDomain.isEmpty {
             let domain = customDomain

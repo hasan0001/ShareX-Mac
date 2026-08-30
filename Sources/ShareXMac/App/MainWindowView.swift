@@ -1,7 +1,7 @@
 import SwiftUI
 import AppKit
 
-/// The main ShareX application window — a sidebar + detail layout that mirrors the
+/// The main ShareX application window - a sidebar + detail layout that mirrors the
 /// Windows ShareX MainForm (capture methods, task/history list, tools, destinations, settings).
 struct MainWindowView: View {
     @EnvironmentObject private var coordinator: CaptureCoordinator

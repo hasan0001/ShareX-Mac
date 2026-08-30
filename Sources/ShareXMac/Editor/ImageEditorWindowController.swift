@@ -30,7 +30,7 @@ final class ImageEditorWindowController: NSWindowController {
 
         let imageSize = image.size
         let window = NSWindow(contentViewController: hostingVC)
-        window.title = "ShareX — Image Editor"
+        window.title = "ShareX - Image Editor"
         window.setContentSize(NSSize(width: min(imageSize.width, 1400),
                                      height: min(imageSize.height + 80, 900)))
         window.center()

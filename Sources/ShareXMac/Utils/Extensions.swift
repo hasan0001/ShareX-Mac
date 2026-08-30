@@ -32,7 +32,7 @@ extension NSImage {
     @discardableResult
     func savePNG(to url: URL) -> Bool {
         guard let data = pngData() else {
-            NSLog("ShareX: savePNG failed — no PNG data")
+            NSLog("ShareX: savePNG failed - no PNG data")
             return false
         }
         do {

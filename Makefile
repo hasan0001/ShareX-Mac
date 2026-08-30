@@ -29,7 +29,7 @@ bundle:
 	# App icon (.icns)
 	@cp "$(RESOURCES)/AppIcon.icns" "$(APP_BUNDLE)/Contents/Resources/AppIcon.icns"
 
-	# SPM resource bundle (MenuBarIcon.png, etc.) — required for Bundle.module to resolve
+	# SPM resource bundle (MenuBarIcon.png, etc.) - required for Bundle.module to resolve
 	@cp -R "$(BUILD_DIR)/release/ShareXMac_ShareXMac.bundle" "$(APP_BUNDLE)/Contents/Resources/" 2>/dev/null || true
 
 	# Ad-hoc sign with entitlements

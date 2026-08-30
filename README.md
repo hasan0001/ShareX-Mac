@@ -1,9 +1,9 @@
-# ShareX for macOS — Community Prototype
+# ShareX for macOS - Community Prototype
 
-An unofficial, native macOS reimplementation of core [ShareX](https://github.com/ShareX/ShareX) workflows using Swift, SwiftUI, AppKit, ScreenCaptureKit, and Vision.
+An unofficial native macOS implementation of core [ShareX](https://github.com/ShareX/ShareX) workflows using Swift, SwiftUI, AppKit, ScreenCaptureKit, and Vision. It is being offered to the ShareX Team for evaluation as a possible macOS port.
 
 > [!IMPORTANT]
-> This is an independent community prototype. It is not an official ShareX release and is not endorsed or supported by the ShareX maintainers.
+> This is currently a community prototype, not an official ShareX release. Official status, adoption, naming, and support remain decisions for the ShareX Team.
 
 ## Status
 
@@ -21,7 +21,7 @@ This is a prototype rather than a feature-complete replacement for the Windows a
 
 ## AI transparency
 
-This port was vibe-coded with AI assistance. AI helped accelerate implementation and iteration; the resulting source and macOS application were reviewed and tested by the project owner. The repository intentionally does not include editor-specific AI configuration, prompts, transcripts, or attribution artifacts.
+Development used substantial AI assistance. The project owner reviewed and tested the resulting source and macOS application. Known limitations are documented in this repository.
 
 ## Requirements
 
@@ -56,11 +56,11 @@ GitHub Actions builds the Swift package on macOS, creates the `.app` bundle, val
 
 ## Security note
 
-Uploader credentials are user-supplied settings. Do not commit tokens or credentials. This prototype currently uses macOS user defaults for configuration and should not be treated as a hardened secrets vault.
+Uploader credentials are user-supplied settings. Do not commit tokens or credentials. This prototype currently uses macOS user defaults for configuration and should not be treated as a hardened secrets vault. Imgur uploads require users to provide their own client ID.
 
-## Relationship to ShareX
+## Relationship to ShareX and XerahS
 
-ShareX is a Windows application maintained at [ShareX/ShareX](https://github.com/ShareX/ShareX). This project is a native Swift experiment intended to demonstrate that a useful subset of the ShareX workflow can run on macOS. The name and icons are used only to describe and demonstrate compatibility goals; ownership remains with their respective rights holders.
+[ShareX](https://github.com/ShareX/ShareX) and [XerahS](https://github.com/ShareX/XerahS) are official ShareX Team products. This community prototype was created to propose a native macOS implementation for possible ShareX Team evaluation and adoption. It is not official unless and until the ShareX Team accepts it. The repository uses the `sharex` and `xerahs` topics so GitHub can associate relevant projects, as suggested by the ShareX Team.
 
 ## License
 

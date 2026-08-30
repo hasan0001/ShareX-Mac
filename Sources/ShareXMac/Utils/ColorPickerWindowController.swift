@@ -10,7 +10,7 @@ final class ColorPickerWindowController: NSWindowController {
         let view = ColorPickerView()
         let vc = NSHostingController(rootView: view)
         let window = NSWindow(contentViewController: vc)
-        window.title = "ShareX — Color Picker"
+        window.title = "ShareX - Color Picker"
         window.setContentSize(NSSize(width: 280, height: 220))
         window.center()
         window.styleMask = [.titled, .closable, .miniaturizable]

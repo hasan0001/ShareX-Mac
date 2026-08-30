@@ -34,7 +34,7 @@ enum UploaderError: LocalizedError {
         case .noData:             return "Could not get image data"
         case .invalidResponse:    return "Invalid server response"
         case .apiError(let msg):  return "API error: \(msg)"
-        case .missingCredentials: return "Missing API credentials — check Settings"
+        case .missingCredentials: return "Missing API credentials - check Settings"
         }
     }
 }

@@ -1,6 +1,6 @@
 import AppKit
 
-/// "Uploader" that only copies the image to the clipboard — no network call.
+/// "Uploader" that only copies the image to the clipboard - no network call.
 final class ClipboardOnlyUploader: ImageUploader {
     let name = "Clipboard only"
 

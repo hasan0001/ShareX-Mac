@@ -2,7 +2,7 @@ import AppKit
 import Carbon
 
 /// Registers global keyboard shortcuts using Carbon `RegisterEventHotKey`.
-/// Does not require Accessibility access — Carbon hotkeys work without it.
+/// Does not require Accessibility access - Carbon hotkeys work without it.
 final class HotkeyManager {
 
     private weak var coordinator: CaptureCoordinator?
@@ -118,7 +118,7 @@ struct HotkeyConfig: Codable {
     }
 
     var displayString: String {
-        guard isSet else { return "—" }
+        guard isSet else { return "-" }
         var parts: [String] = []
         let flags = NSEvent.ModifierFlags(rawValue: UInt(modifiers))
         if flags.contains(.control) { parts.append("⌃") }

@@ -33,7 +33,7 @@ final class ScreenRecorder: NSObject, SCStreamOutput, SCStreamDelegate {
         Task { await self.stopAsync() }
     }
 
-    /// Switch the recorded window WITHOUT stopping — uses SCStream.updateContentFilter.
+    /// Switch the recorded window WITHOUT stopping - uses SCStream.updateContentFilter.
     func switchWindow(to windowID: CGWindowID) {
         Task { await self.switchAsync(to: windowID) }
     }

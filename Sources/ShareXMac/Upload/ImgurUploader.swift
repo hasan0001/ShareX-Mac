@@ -7,11 +7,14 @@ final class ImgurUploader: ImageUploader {
 
     private let clientID: String
 
-    init(clientID: String = "546c25a59c58ad7") {  // ShareX's default client ID
+    init(clientID: String = "") {
         self.clientID = clientID
     }
 
     func upload(image: NSImage) async throws -> UploadResult {
+        guard !clientID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            throw UploaderError.missingCredentials
+        }
         guard let pngData = image.pngData() else { throw UploaderError.noData }
 
         var request = URLRequest(url: URL(string: "https://api.imgur.com/3/image")!)

@@ -49,10 +49,10 @@ final class CaptureCoordinator: ObservableObject {
                 else { CGRequestScreenCaptureAccess() }
 
             case .region:
-                await captureWithOverlay(hint: "Drag to select a region, or click a window — Esc to cancel")
+                await captureWithOverlay(hint: "Drag to select a region, or click a window - Esc to cancel")
 
             case .windowPicker:
-                await captureWithOverlay(hint: "Click a window to capture it, or drag a region — Esc to cancel")
+                await captureWithOverlay(hint: "Click a window to capture it, or drag a region - Esc to cancel")
 
             case .lastRegion:
                 let r = AppSettings.shared.lastCaptureRegion
@@ -85,7 +85,7 @@ final class CaptureCoordinator: ObservableObject {
     private func startWindowOrAreaRecording() async {
         let selection: RegionCaptureWindowController.Selection? = await withCheckedContinuation { cont in
             RegionCaptureWindowController.show(
-                hint: "Click a window (you can switch it later) or drag an area to record — Esc to cancel"
+                hint: "Click a window (you can switch it later) or drag an area to record - Esc to cancel"
             ) { sel in cont.resume(returning: sel) }
         }
         guard let selection else { return }   // user cancelled
@@ -98,7 +98,7 @@ final class CaptureCoordinator: ObservableObject {
         Task { @MainActor in
             let selection: RegionCaptureWindowController.Selection? = await withCheckedContinuation { cont in
                 RegionCaptureWindowController.show(
-                    hint: "Click the window to switch the recording to — Esc to keep current"
+                    hint: "Click the window to switch the recording to - Esc to keep current"
                 ) { sel in cont.resume(returning: sel) }
             }
             guard let id = selection?.windowID else { return }
@@ -226,7 +226,7 @@ final class CaptureCoordinator: ObservableObject {
     @MainActor
     private func captureRegionForOCR() async {
         let image: NSImage? = await withCheckedContinuation { cont in
-            RegionCaptureWindowController.show(hint: "Select text area for OCR — Esc to cancel") { [weak self] sel in
+            RegionCaptureWindowController.show(hint: "Select text area for OCR - Esc to cancel") { [weak self] sel in
                 guard let self, let rect = sel?.rect else { cont.resume(returning: nil); return }
                 Task {
                     let img = await self.screenCapture.captureRegion(rect)

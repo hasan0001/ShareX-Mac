@@ -36,7 +36,7 @@ final class AppSettings: ObservableObject {
 
     // MARK: - Imgur
 
-    @AppStorage("imgurClientID") var imgurClientID: String = "546c25a59c58ad7"
+    @AppStorage("imgurClientID") var imgurClientID: String = ""
 
     // MARK: - Dropbox
 
