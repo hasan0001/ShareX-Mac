@@ -30,16 +30,16 @@ jobs:
         run: make bundle
 
       - name: Validate bundle metadata
-        run: plutil -lint .build/ShareX.app/Contents/Info.plist
+        run: plutil -lint .build/LumaGrab.app/Contents/Info.plist
 
       - name: Verify code signature
-        run: codesign --verify --deep --strict --verbose=2 .build/ShareX.app
+        run: codesign --verify --deep --strict --verbose=2 .build/LumaGrab.app
 
       - name: Smoke-test application launch
         shell: bash
         run: |
-          LOG="$RUNNER_TEMP/sharex-mac-smoke.log"
-          .build/ShareX.app/Contents/MacOS/ShareXMac >"$LOG" 2>&1 &
+          LOG="$RUNNER_TEMP/lumagrab-smoke.log"
+          .build/LumaGrab.app/Contents/MacOS/LumaGrab >"$LOG" 2>&1 &
           PID=$!
           sleep 5
           if ! kill -0 "$PID" 2>/dev/null; then
@@ -51,14 +51,14 @@ jobs:
           wait "$PID" || true
 
       - name: Check executable architecture
-        run: file .build/ShareX.app/Contents/MacOS/ShareXMac
+        run: file .build/LumaGrab.app/Contents/MacOS/LumaGrab
 
       - name: Package application
-        run: ditto -c -k --keepParent .build/ShareX.app ShareX-macOS.zip
+        run: ditto -c -k --keepParent .build/LumaGrab.app LumaGrab-macOS.zip
 
       - name: Upload application artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ShareX-macOS
-          path: ShareX-macOS.zip
+          name: LumaGrab-macOS
+          path: LumaGrab-macOS.zip
           if-no-files-found: error
