@@ -23,7 +23,7 @@ This is a prototype rather than a feature-complete replacement for the Windows a
 
 ## AI transparency
 
-Development used substantial AI assistance. The project owner reviewed and tested the resulting source and macOS application. Known limitations are documented in this repository.
+Development used substantial AI assistance. I reviewed and tested the resulting source and macOS application. Known limitations are documented in this repository.
 
 ## Requirements
 
