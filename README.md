@@ -1,6 +1,6 @@
 # ShareX for macOS - Community Prototype
 
-An unofficial native macOS implementation of core [ShareX](https://github.com/ShareX/ShareX) workflows using Swift, SwiftUI, AppKit, ScreenCaptureKit, and Vision. It is being offered to the ShareX Team for evaluation as a possible macOS port.
+An unofficial native macOS implementation of core [ShareX](https://github.com/ShareX/ShareX) workflows, built with Swift, SwiftUI, AppKit, ScreenCaptureKit, and Vision. It is being offered to the ShareX Team for evaluation as a possible macOS port.
 
 > [!IMPORTANT]
 > This is currently a community prototype, not an official ShareX release. Official status, adoption, naming, and support remain decisions for the ShareX Team.
@@ -9,12 +9,14 @@ An unofficial native macOS implementation of core [ShareX](https://github.com/Sh
 
 The project builds as a native macOS application targeting macOS 14 or newer. It currently includes:
 
-- Full-screen, active-window, and region screenshots
-- Screen recording using ScreenCaptureKit
+- Full-screen, active-window, specific-window, region, and repeat-region screenshots
+- Screen recording using ScreenCaptureKit, with live window switching mid-recording (no need to stop and restart)
 - Global capture hotkeys
-- Screenshot history and clipboard integration
+- Screenshot history with thumbnails, and clipboard integration
 - A native image editor
-- OCR, QR code, color picker, and hash-checking tools
+- OCR, QR code generation and scanning, color picker, and hash-checking tools
+- Launch at login
+- Automatic light/dark UI theme that follows macOS's own day/night appearance switch
 - Upload destinations including Imgur, Dropbox, S3-compatible storage, FTP, GitHub Gist, Pastebin, Hastebin, Discord webhooks, Azure Blob Storage, custom HTTP endpoints, local files, and clipboard-only output
 
 This is a prototype rather than a feature-complete replacement for the Windows application. Bug reports and macOS testing are welcome.
@@ -52,7 +54,16 @@ The first launch may request Screen Recording, Accessibility, and notification p
 
 ## Verification
 
-GitHub Actions builds the Swift package on macOS, creates the `.app` bundle, validates its property list, and verifies its ad-hoc code signature. See the latest workflow run for current build status.
+There's no CI pipeline set up yet, so treat a clean local build as the current verification step:
+
+```bash
+swift build -c release
+make bundle
+codesign --verify --deep --strict .build/ShareX.app
+plutil -lint .build/ShareX.app/Contents/Info.plist
+```
+
+A GitHub Actions workflow that runs these checks on every push is on the list, not live yet.
 
 ## Security note
 
